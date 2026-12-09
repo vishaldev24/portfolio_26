@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import SpatialCard from './ui/SpatialCard';
 
 const MyProcess: React.FC = () => {
   const steps = [
@@ -12,37 +13,41 @@ const MyProcess: React.FC = () => {
   ];
 
   return (
-    <section className="py-16 px-6 md:px-12 bg-white dark:bg-charcoal-900">
+    <section className="py-16 md:py-24 px-4 sm:px-6 md:px-12 bg-white dark:bg-charcoal-900 transition-colors duration-500">
       <div className="max-w-7xl mx-auto">
         <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-12 text-center"
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-10 md:mb-12 text-center"
         >
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-charcoal-900 dark:text-white mb-3">
             My Approach
           </h2>
-          <p className="text-neutral-600 dark:text-neutral-400">Research first. Design second. Systems always.</p>
+          <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400">Research first. Design second. Systems always.</p>
         </motion.div>
         
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {steps.map((step, i) => (
             <motion.div 
                 key={i}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 16, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.05, duration: 0.5, ease: "easeOut" }}
-                whileHover={{ scale: 1.02, y: -5, boxShadow: "0px 10px 20px rgba(0,0,0,0.1)" }}
-                whileTap={{ scale: 0.98 }}
-                className="p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700 transition-colors duration-300 hover:border-blue-500/50"
+                transition={{ delay: i * 0.05, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="h-full"
             >
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xs font-bold">0{i+1}</div>
-                <h3 className="font-bold text-sm text-neutral-900 dark:text-neutral-100">{step.title}</h3>
-              </div>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-tight">{step.description}</p>
+              <SpatialCard
+                intensity={5}
+                className="p-5 sm:p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-800/90 border border-neutral-200/80 dark:border-neutral-700/80 transition-colors duration-300 hover:border-blue-500/50 hover:shadow-lg"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xs font-bold tabular-nums shrink-0">0{i+1}</div>
+                  <h3 className="font-bold text-sm sm:text-base text-neutral-900 dark:text-neutral-100">{step.title}</h3>
+                </div>
+                <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">{step.description}</p>
+              </SpatialCard>
             </motion.div>
           ))}
         </div>

@@ -2,6 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ChevronRight, CheckCircle2, TrendingDown, Layers, Users, Award, ShieldCheck } from 'lucide-react';
+import SpatialCard from './ui/SpatialCard';
 
 const Experience: React.FC = () => {
   const learnings = [
@@ -25,7 +26,7 @@ const Experience: React.FC = () => {
   const roles = [];
 
   return (
-    <section id="experience" className="w-full py-32 px-6 md:px-12 lg:px-24 bg-paper-100 dark:bg-charcoal-950 transition-colors duration-500 relative">
+    <section id="experience" className="w-full py-20 md:py-32 px-4 sm:px-6 md:px-12 lg:px-24 bg-paper-100 dark:bg-charcoal-950 transition-colors duration-500 relative">
       {/* Background Decorative Accent */}
       <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-blue-500/5 to-transparent pointer-events-none" />
       
@@ -35,13 +36,13 @@ const Experience: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative mb-16"
+          className="relative mb-10 md:mb-16"
         >
-          <span className="text-blue-600 dark:text-blue-400 font-mono text-xs tracking-[0.3em] uppercase mb-4 block">CAREER BACKGROUND</span>
-          <h2 className="font-serif text-4xl md:text-6xl font-bold text-charcoal-900 dark:text-white">Professional Experience</h2>
+          <span className="text-blue-600 dark:text-blue-400 font-mono text-xs tracking-[0.3em] uppercase mb-3 md:mb-4 block">CAREER BACKGROUND</span>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl font-bold text-charcoal-900 dark:text-white">Professional Experience</h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 lg:gap-24">
           
           {/* Left Column: Context & Progression */}
           <div className="lg:col-span-4">
@@ -49,10 +50,10 @@ const Experience: React.FC = () => {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="relative sticky top-32"
+              className="relative lg:sticky lg:top-32"
             >
-              <div className="p-6 rounded-2xl bg-white/40 dark:bg-white/5 border border-black/5 dark:border-white/10 backdrop-blur-sm">
-                <h4 className="font-bold text-charcoal-900 dark:text-white mb-4">From QA Floor to Design Screen</h4>
+              <div className="p-6 rounded-2xl bg-white/60 dark:bg-white/5 border border-black/5 dark:border-white/10 backdrop-blur-sm">
+                <h4 className="font-bold text-charcoal-900 dark:text-white mb-3">From QA Floor to Design Screen</h4>
                 <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   My background in quality assurance isn't just past employment—it's a foundation for rigorous design thinking.
                 </p>
@@ -95,21 +96,25 @@ const Experience: React.FC = () => {
                   {learnings.map((item, index) => (
                     <motion.div
                       key={index}
-                      initial={{ opacity: 0, x: 20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ delay: index * 0.1 + 0.3 }}
-                      className="p-5 rounded-xl border border-black/5 dark:border-white/5 bg-white/50 dark:bg-white/5 transition-all duration-300"
+                      transition={{ delay: index * 0.08 + 0.15, duration: 0.45 }}
                     >
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
-                          {item.icon}
+                      <SpatialCard
+                        intensity={4}
+                        className="p-5 rounded-xl border border-black/5 dark:border-white/10 bg-white/60 dark:bg-white/5 hover:border-blue-500/40 transition-colors duration-300"
+                      >
+                        <div className="flex items-center gap-3 mb-2">
+                          <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+                            {item.icon}
+                          </div>
+                          <h5 className="font-bold text-charcoal-900 dark:text-white">{item.title}</h5>
                         </div>
-                        <h5 className="font-bold text-charcoal-900 dark:text-white">{item.title}</h5>
-                      </div>
-                      <p className="text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed ml-11">
-                        {item.text}
-                      </p>
+                        <p className="text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed sm:ml-11">
+                          {item.text}
+                        </p>
+                      </SpatialCard>
                     </motion.div>
                   ))}
                 </div>

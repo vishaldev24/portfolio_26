@@ -6,12 +6,12 @@ import AboutMonitor from './ui/AboutMonitor';
 
 const About: React.FC = () => {
   return (
-    <section id="about" className="w-full py-24 md:py-32 px-4 md:px-12 lg:px-24 bg-paper-200 dark:bg-charcoal-900 relative border-t border-black/5 dark:border-white/5 transition-colors duration-500">
+    <section id="about" className="w-full py-16 md:py-28 px-4 sm:px-6 md:px-10 lg:px-24 bg-paper-200 dark:bg-charcoal-900 relative border-t border-black/5 dark:border-white/5 transition-colors duration-500">
       
       {/* Decorative background grid */}
       <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 md:opacity-20 brightness-100 dark:brightness-50 pointer-events-none mix-blend-overlay"></div>
 
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-24 relative z-10">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-20 relative z-10">
         
         {/* Left Column - Headline & Diagnostics - Sticky Container */}
         <div className="md:col-span-4 relative hidden md:block min-h-[70vh]">

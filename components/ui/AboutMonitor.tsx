@@ -80,7 +80,7 @@ const AboutMonitor: React.FC = () => {
       {/* Background Floating Elements */}
       <motion.div 
         style={{ y: useTransform(scrollYProgress, [0, 1], [0, -150]) }}
-        className="absolute -top-10 -right-20 pointer-events-none opacity-20 dark:opacity-40"
+        className="hidden md:block absolute -top-10 -right-10 lg:-right-20 pointer-events-none opacity-20 dark:opacity-40"
       >
         <Command size={180} strokeWidth={0.5} className="text-blue-500" />
       </motion.div>
@@ -89,12 +89,12 @@ const AboutMonitor: React.FC = () => {
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "-15%" }}
+        viewport={{ once: true, margin: "-10%" }}
         style={{ rotateX, y, scale }}
         className="relative z-10 w-full perspective-2000"
       >
         {/* The Main Glass Workbench */}
-        <div className="relative bg-white/20 dark:bg-charcoal-800/30 backdrop-blur-3xl rounded-[3rem] border border-white/40 dark:border-white/10 shadow-[0_80px_160px_-40px_rgba(0,0,0,0.1)] dark:shadow-[0_80px_160px_-40px_rgba(0,0,0,0.6)] overflow-visible">
+        <div className="relative bg-white/20 dark:bg-charcoal-800/30 backdrop-blur-3xl rounded-3xl md:rounded-[3rem] border border-white/40 dark:border-white/10 shadow-[0_80px_160px_-40px_rgba(0,0,0,0.1)] dark:shadow-[0_80px_160px_-40px_rgba(0,0,0,0.6)] overflow-visible">
           
           {/* Kinetic Scan Line */}
           <motion.div 
@@ -104,17 +104,17 @@ const AboutMonitor: React.FC = () => {
           />
 
           {/* Workbench Controls Overlay */}
-          <div className="absolute -top-6 -left-6 flex flex-col gap-3 z-30">
+          <div className="absolute -top-5 left-3 sm:-left-4 md:-left-6 flex flex-wrap sm:flex-col gap-2 sm:gap-3 z-30 max-w-[calc(100%-1.5rem)]">
              <FloatingChip icon={Zap} color="text-yellow-500" delay={0.4}>Precision Mode</FloatingChip>
              <FloatingChip icon={Settings} color="text-blue-500" delay={0.5}>System Thinking</FloatingChip>
           </div>
 
-          <div className="absolute -bottom-6 -right-6 flex flex-col gap-3 z-30">
+          <div className="absolute -bottom-5 right-3 sm:-right-4 md:-right-6 flex flex-col gap-3 z-30">
              <FloatingChip icon={Globe} color="text-green-500" delay={0.6}>Global Scalability</FloatingChip>
           </div>
 
           {/* Inner Content Area */}
-          <div className="p-10 md:p-20 relative overflow-hidden">
+          <div className="p-6 pt-14 sm:p-10 sm:pt-14 md:p-16 lg:p-20 relative overflow-hidden rounded-3xl md:rounded-[3rem]">
              {/* Subgrid Pattern */}
             <div className="absolute inset-0 opacity-[0.05] dark:opacity-[0.1] pointer-events-none bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]" />
 
@@ -166,9 +166,9 @@ const AboutMonitor: React.FC = () => {
                 </div>
 
                 {/* Kinetic Footer Data */}
-                <motion.div variants={itemVariants} className="mt-16 pt-8 flex items-center justify-between opacity-40">
-                    <div className="flex items-center gap-4">
-                        <div className="flex gap-1">
+                <motion.div variants={itemVariants} className="mt-10 md:mt-16 pt-6 md:pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 opacity-60">
+                    <div className="flex items-center gap-3">
+                        <div className="flex gap-1 shrink-0">
                             {[1, 2, 3].map(i => <div key={i} className="w-1.5 h-1.5 rounded-full bg-blue-500" />)}
                         </div>
                         <span className="text-[9px] font-mono tracking-widest uppercase text-neutral-500">Google UX Design Certificate — 2025</span>
@@ -179,7 +179,7 @@ const AboutMonitor: React.FC = () => {
           </div>
           
           {/* Glass Glare Overlay */}
-          <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-white/10 via-transparent to-white/5 opacity-50 dark:opacity-20 rounded-[3rem]" />
+          <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-white/10 via-transparent to-white/5 opacity-50 dark:opacity-20 rounded-3xl md:rounded-[3rem]" />
         </div>
       </motion.div>
     </div>

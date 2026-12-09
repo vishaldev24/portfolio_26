@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowDownRight, Hexagon, Cpu, Download, ExternalLink, X, FileText } from 'lucide-react';
 import HeroParticles from './ui/HeroParticles';
 import Magnetic from './ui/Magnetic';
+import SpatialCard from './ui/SpatialCard';
 import AvailabilityBadge from './AvailabilityBadge';
 import gsap from 'gsap';
 
@@ -92,7 +93,7 @@ const Hero: React.FC = () => {
       id="hero-section" 
       ref={containerRef} 
       onMouseMove={handleMouseMove}
-      className="relative min-h-[90vh] md:min-h-screen w-full flex flex-col justify-center items-center px-4 md:px-12 lg:px-24 pt-24 md:pt-0 text-center selection:bg-charcoal-900 selection:text-white dark:selection:bg-white dark:selection:text-charcoal-900"
+      className="relative min-h-[100dvh] w-full flex flex-col justify-center items-center px-4 sm:px-6 md:px-12 lg:px-24 pt-20 pb-12 md:py-20 text-center selection:bg-charcoal-900 selection:text-white dark:selection:bg-white dark:selection:text-charcoal-900"
     >
       
       <HeroParticles />
@@ -127,24 +128,24 @@ const Hero: React.FC = () => {
         </div>
 
          {/* Name - Static Architectural Design - Fluid Sizing */}
-        <div className="flex flex-col items-center justify-center mb-8 md:mb-16 pointer-events-none select-none w-full max-w-[95vw]">
+        <div className="flex flex-col items-center justify-center mb-6 md:mb-12 pointer-events-none select-none w-full max-w-[94vw] overflow-hidden">
            <motion.h1 
              variants={titleVariants}
              initial="hidden"
              animate="visible"
-             className="font-display font-extrabold text-[clamp(4rem,18vw,14rem)] md:text-[12vw] tracking-[-0.05em] text-charcoal-900 dark:text-white leading-[0.8] z-10"
+             className="font-display font-extrabold text-[clamp(3.25rem,15vw,10.5rem)] tracking-[-0.05em] text-charcoal-900 dark:text-white leading-[0.85] z-10"
            >
               {"VISHAL".split("").map((l, i) => (
                 <motion.span variants={letterVariants} key={i} className="inline-block">{l}</motion.span>
               ))}
            </motion.h1>
-           <div className="flex items-center gap-2 md:gap-8 w-full px-2">
+           <div className="flex items-center gap-2 md:gap-8 w-full max-w-6xl px-2 mt-1">
               <div className="flex-grow h-[1px] bg-charcoal-900/10 dark:bg-white/10 hidden sm:block" />
               <motion.h1 
                 variants={titleVariants}
                 initial="hidden"
                 animate="visible"
-                className="font-display font-extrabold text-[clamp(3rem,12vw,10rem)] md:text-[8vw] tracking-[0.1em] md:tracking-[0.15em] leading-[1] z-10 text-transparent mx-auto"
+                className="font-display font-extrabold text-[clamp(2.25rem,10vw,7.25rem)] tracking-[0.08em] md:tracking-[0.14em] leading-[1.05] z-10 text-transparent mx-auto"
                 style={{ WebkitTextStroke: '1px rgba(0,0,0,0.2)', MozTextStroke: '1px rgba(0,0,0,0.2)' }}
               >
                  {"RATHOD".split("").map((l, i) => (
@@ -159,48 +160,54 @@ const Hero: React.FC = () => {
         </div>
 
         {/* Headline Section */}
-        <div className="hero-role-wrapper max-w-4xl mx-auto mb-10 md:mb-16">
-           <div className="hero-role-item overflow-hidden px-4">
-              <h2 className="font-serif text-2xl md:text-5xl lg:text-6xl font-extrabold text-charcoal-900 dark:text-white leading-[1.1] tracking-tight">
+        <div className="hero-role-wrapper max-w-4xl mx-auto mb-8 md:mb-12">
+           <div className="hero-role-item overflow-hidden px-2 sm:px-4">
+              <h2 className="font-serif text-xl sm:text-2xl md:text-4xl lg:text-5xl font-extrabold text-charcoal-900 dark:text-white leading-[1.15] tracking-tight text-balance">
                 Product Designer | UI/UX · Design Systems · Accessibility · Frontend-Aware
               </h2>
            </div>
         </div>
 
          {/* Subtext Section */}
-        <div className="hero-desc max-w-3xl mx-auto text-center mb-12 md:mb-16 px-6">
+        <div className="hero-desc max-w-3xl mx-auto text-center mb-10 md:mb-12 px-2 sm:px-6">
             <AvailabilityBadge />
             
-            <blockquote className="text-xl md:text-2xl font-serif text-charcoal-900 dark:text-white leading-relaxed italic mb-8 border-l-4 border-blue-500 pl-6 text-left max-w-2xl mx-auto">
+            <blockquote className="text-lg sm:text-xl md:text-2xl font-serif text-charcoal-900 dark:text-white leading-relaxed italic mb-6 md:mb-8 border-l-4 border-blue-500 pl-4 sm:pl-6 text-left max-w-2xl mx-auto">
                 "I don't just design what looks good. I design what doesn't break."
             </blockquote>
             
-            <p className="text-base md:text-lg font-normal text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base md:text-lg font-normal text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl mx-auto">
                3 years of QA leadership for Samsung, OnePlus, and Nokia taught me zero-error discipline. Now I build end-to-end digital products with token-first design systems, WCAG 2.2 AA accessibility, and dev-ready handoffs. Frontend-aware (React, Tailwind).
             </p>
         </div>
 
         {/* Stats Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-12 w-full max-w-6xl px-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 my-8 md:my-10 w-full max-w-6xl px-1 sm:px-4">
           {[
             { label: "End-to-End Product Design Case Studies", value: "3", icon: "🚀" },
             { label: "System Screens", value: "85+", icon: "🎨" },
             { label: "Lighthouse Score", value: "98", icon: "⚡" },
             { label: "Token Bindings", value: "2.2k+", icon: "🔗" }
           ].map((stat, i) => (
-            <div key={i} className="flex flex-col items-center p-6 rounded-2xl bg-white/50 dark:bg-white/5 border border-neutral-200 dark:border-neutral-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors shadow-sm">
-              <span className="text-2xl mb-2">{stat.icon}</span>
-              <span className="text-3xl md:text-4xl font-extrabold text-charcoal-900 dark:text-white">{stat.value}</span>
-              <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mt-2 text-center">{stat.label}</span>
-            </div>
+            <SpatialCard
+              key={i}
+              intensity={5}
+              className="rounded-2xl bg-white/60 dark:bg-white/5 border border-neutral-200 dark:border-neutral-800 hover:border-blue-400/60 dark:hover:border-blue-500/50 transition-colors shadow-sm"
+            >
+              <div className="flex flex-col items-center justify-center p-4 sm:p-6 h-full">
+                <span className="text-xl sm:text-2xl mb-1.5 sm:mb-2">{stat.icon}</span>
+                <span className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-charcoal-900 dark:text-white tabular-nums">{stat.value}</span>
+                <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mt-1.5 sm:mt-2 text-center leading-snug">{stat.label}</span>
+              </div>
+            </SpatialCard>
           ))}
         </div>
 
-        <div className="hero-cta pb-8 md:pb-0 flex items-center justify-center gap-4">
+        <div className="hero-cta pb-4 md:pb-0 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto px-2">
             <Magnetic strength={0.2}>
               <a 
                 href="#work"
-                className="group inline-flex items-center gap-3 px-6 md:px-8 py-3.5 md:py-4 bg-charcoal-900 dark:bg-white text-white dark:text-black rounded-full text-base md:text-lg font-bold tracking-tight hover:scale-105 transition-all duration-300 shadow-xl border border-transparent hover:border-blue-500/30"
+                className="group w-full sm:w-auto justify-center inline-flex items-center gap-3 px-6 md:px-8 py-3.5 md:py-4 bg-charcoal-900 dark:bg-white text-white dark:text-black rounded-full text-sm sm:text-base md:text-lg font-bold tracking-tight hover:scale-105 transition-all duration-300 shadow-xl border border-transparent hover:border-blue-500/30 whitespace-nowrap"
               >
                 Selected Works
                 <ArrowDownRight className="w-5 h-5 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform" />
@@ -210,7 +217,7 @@ const Hero: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsResumeOpen(true)}
-                className="group inline-flex items-center gap-3 px-6 md:px-8 py-3.5 md:py-4 bg-transparent text-charcoal-900 dark:text-white rounded-full text-base md:text-lg font-bold tracking-tight hover:scale-105 transition-all duration-300 shadow-none border border-neutral-300 dark:border-white/20 cursor-pointer"
+                className="group w-full sm:w-auto justify-center inline-flex items-center gap-3 px-6 md:px-8 py-3.5 md:py-4 bg-transparent text-charcoal-900 dark:text-white rounded-full text-sm sm:text-base md:text-lg font-bold tracking-tight hover:scale-105 transition-all duration-300 shadow-none border border-neutral-300 dark:border-white/20 cursor-pointer whitespace-nowrap"
               >
                 Download Resume
               </button>

@@ -68,12 +68,12 @@ const BottomNav: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 z-[100] px-4 w-full max-w-fit pointer-events-none">
+    <div className="fixed bottom-4 md:bottom-8 left-1/2 -translate-x-1/2 z-[100] px-3 w-full max-w-[calc(100vw-1rem)] sm:max-w-fit pointer-events-none flex justify-center">
       <motion.nav
         initial={{ y: 100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="flex items-center gap-1 md:gap-3 p-1.5 md:p-2 rounded-full bg-white/70 dark:bg-charcoal-900/70 backdrop-blur-2xl border border-white/40 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_30px_70px_rgba(0,0,0,0.7)] pointer-events-auto ring-1 ring-black/5 dark:ring-white/5"
+        className="flex items-center gap-0.5 sm:gap-1.5 md:gap-3 p-1.5 md:p-2 rounded-full bg-white/75 dark:bg-charcoal-900/75 backdrop-blur-2xl border border-white/40 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_30px_70px_rgba(0,0,0,0.7)] pointer-events-auto ring-1 ring-black/5 dark:ring-white/5"
       >
         {navItems.map((item) => {
           const isActive = activeSection === item.id;
@@ -81,15 +81,15 @@ const BottomNav: React.FC = () => {
 
           return (
             <div key={item.id} className="relative flex flex-col items-center">
-              {/* Refined Tooltip - Positioned precisely below the icon */}
+              {/* Refined Tooltip - Desktop only via CSS */}
               <AnimatePresence>
-                {isHovered && window.innerWidth > 768 && (
+                {isHovered && (
                   <motion.div
                     initial={{ opacity: 0, y: -5, scale: 0.95 }}
                     animate={{ opacity: 1, y: 56, scale: 1 }}
                     exit={{ opacity: 0, y: -5, scale: 0.95 }}
                     transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-                    className="absolute left-1/2 -translate-x-1/2 px-3 py-1 rounded-lg bg-charcoal-900 dark:bg-white text-white dark:text-charcoal-900 text-[10px] font-bold uppercase tracking-[0.15em] pointer-events-none whitespace-nowrap shadow-xl z-50 border border-white/10 dark:border-black/10"
+                    className="hidden md:block absolute left-1/2 -translate-x-1/2 px-3 py-1 rounded-lg bg-charcoal-900 dark:bg-white text-white dark:text-charcoal-900 text-[10px] font-bold uppercase tracking-[0.15em] pointer-events-none whitespace-nowrap shadow-xl z-50 border border-white/10 dark:border-black/10"
                   >
                     {item.label}
                   </motion.div>
@@ -103,7 +103,7 @@ const BottomNav: React.FC = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className={`
-                  nav-item relative flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-full transition-all duration-300 group z-10
+                  nav-item relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 md:w-14 md:h-14 rounded-full transition-all duration-300 group z-10
                   ${isActive ? 'text-blue-500 dark:text-blue-400' : 'text-neutral-500 hover:text-charcoal-900 dark:hover:text-white'}
                 `}
                 aria-label={item.label}
@@ -120,8 +120,8 @@ const BottomNav: React.FC = () => {
                   />
                 )}
                 
-                <span className="relative z-20">
-                  {React.cloneElement(item.icon as React.ReactElement, { size: window.innerWidth < 768 ? 16 : 18 })}
+                <span className="relative z-20 flex items-center justify-center scale-90 md:scale-100">
+                  {item.icon}
                 </span>
               </motion.a>
             </div>

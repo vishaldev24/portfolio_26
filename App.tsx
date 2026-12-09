@@ -1,11 +1,11 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { motion, useScroll, useSpring, MotionConfig } from 'framer-motion';
 import Hero from './components/Hero';
 import WhyHireMe from './components/WhyHireMe';
 import BentoGrid from './components/BentoGrid';
 import MyProcess from './components/MyProcess';
 import SkillsGrid from './components/SkillsGrid';
-import Validation from './components/Validation';
 import ContactCTA from './components/ContactCTA';
 import Experience from './components/Experience';
 import About from './components/About';
@@ -19,7 +19,13 @@ gsap.registerPlugin(ScrollToPlugin);
 
 const App: React.FC = () => {
   const [isDark, setIsDark] = useState(false);
-  const [fontSize, setFontSize] = useState(100); 
+  const [fontSize, setFontSize] = useState(100);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   // Apply Font Size Accessibility with requestAnimationFrame for smoothness
   useEffect(() => {
@@ -81,10 +87,18 @@ const App: React.FC = () => {
   const toggleTheme = useCallback(() => setIsDark(prev => !prev), []);
 
   return (
-    <div className="min-h-screen selection:bg-charcoal-900 selection:text-white dark:selection:bg-white/20 dark:selection:text-white relative transition-colors duration-500 font-sans">
+    <MotionConfig reducedMotion="user">
+    <div className="min-h-screen w-full overflow-x-clip selection:bg-charcoal-900 selection:text-white dark:selection:bg-white/20 dark:selection:text-white relative transition-colors duration-500 font-sans">
       
+      {/* Top Scroll Progress Indicator */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-500 via-indigo-500 to-cyan-400 origin-left z-[120] pointer-events-none"
+      />
+
       {/* Side Control Panel (Theme & Accessibility) */}
-      <div className="fixed top-6 right-6 z-50 flex flex-col gap-3">
+      <div className="fixed top-4 right-4 md:top-6 md:right-6 z-50 flex flex-col gap-2.5 md:gap-3">
         {/* Theme Toggle */}
         <button 
           onClick={toggleTheme}
@@ -146,6 +160,7 @@ const App: React.FC = () => {
         <ContactCTA />
       </main>
     </div>
+    </MotionConfig>
   );
 };
 
