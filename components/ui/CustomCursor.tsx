@@ -1,146 +1,140 @@
-
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { useStudio } from '../../context/StudioContext';
+
+const CURSOR_LABEL_MAP: Record<string, string> = {
+  view: 'VIEW PROJECT',
+  explore: 'EXPLORE',
+  drag: 'DRAG',
+  open: 'OPEN',
+  play: 'PLAY',
+};
 
 const CustomCursor: React.FC = () => {
   const cursorRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
-  
-  // High-performance position trackers
-  const xTo = useRef<any>();
-  const yTo = useRef<any>();
+  const xTo = useRef<((v: number) => void) | null>(null);
+  const yTo = useRef<((v: number) => void) | null>(null);
+  const { a11y } = useStudio();
 
   useEffect(() => {
-    // Disable on devices without fine pointers (touch)
     const mediaQuery = window.matchMedia('(pointer: fine)');
-    if (!mediaQuery.matches) return;
+    if (!mediaQuery.matches || a11y.reducedMotion || a11y.disableDecorations) {
+      return;
+    }
 
     const cursor = cursorRef.current;
     const text = textRef.current;
     if (!cursor || !text) return;
 
-    // Initial State
-    gsap.set(cursor, { 
-      xPercent: -50, 
-      yPercent: -50, 
+    gsap.set(cursor, {
+      xPercent: -50,
+      yPercent: -50,
       opacity: 0,
-      width: 16,
-      height: 16,
-      backgroundColor: 'rgba(37, 99, 235, 0.3)',
-      borderWidth: 0
+      width: 14,
+      height: 14,
+      backgroundColor: 'rgba(37, 99, 235, 0.35)',
+      borderWidth: 0,
     });
 
-    // Create high-performance quick setters
-    xTo.current = gsap.quickTo(cursor, "x", { duration: 0.3, ease: "power3" });
-    yTo.current = gsap.quickTo(cursor, "y", { duration: 0.3, ease: "power3" });
+    xTo.current = gsap.quickTo(cursor, 'x', { duration: 0.22, ease: 'power3.out' });
+    yTo.current = gsap.quickTo(cursor, 'y', { duration: 0.22, ease: 'power3.out' });
 
     const moveCursor = (e: MouseEvent) => {
-      xTo.current(e.clientX);
-      yTo.current(e.clientY);
-      gsap.to(cursor, { opacity: 1, duration: 0.2, overwrite: 'auto' });
+      xTo.current?.(e.clientX);
+      yTo.current?.(e.clientY);
+      gsap.to(cursor, { opacity: 1, duration: 0.18, overwrite: 'auto' });
+    };
+
+    const handleLeave = () => {
+      gsap.to(cursor, { opacity: 0, duration: 0.2, overwrite: 'auto' });
     };
 
     const handleInteraction = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      
-      const isTarang = target.closest('.tarang-card');
-      const isAurakshan = target.closest('.aurakshan-card');
-      const isNav = target.closest('.nav-item');
-      const isClickable = target.closest('a') || target.closest('button') || target.closest('[role="button"]');
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
 
-      // 1. Tarang or Aurakshan Card - Expansion with Text
-      if (isTarang || isAurakshan) {
+      const customEl = target.closest('[data-cursor]') as HTMLElement | null;
+      const customType = customEl?.getAttribute('data-cursor') || '';
+
+      if (customType && CURSOR_LABEL_MAP[customType]) {
+        const isWide = customType === 'view';
         gsap.to(cursor, {
-          width: 80,
-          height: 80,
-          backgroundColor: 'rgba(37, 99, 235, 0.6)',
-          backdropFilter: 'blur(4px)',
-          mixBlendMode: 'screen',
-          duration: 0.4,
-          ease: "back.out(1.7)",
-          overwrite: 'auto'
+          width: isWide ? 104 : 76,
+          height: isWide ? 104 : 76,
+          backgroundColor: 'rgba(15, 23, 42, 0.88)',
+          borderColor: 'rgba(255, 255, 255, 0.28)',
+          borderWidth: 1,
+          duration: 0.28,
+          ease: 'back.out(1.4)',
+          overwrite: 'auto',
         });
-        text.innerText = 'EXPLORE';
-        gsap.to(text, { opacity: 1, duration: 0.3, overwrite: 'auto' });
-      } 
-      // 2. Navigation Item - Focus Ring
-      else if (isNav) {
+        text.innerText = CURSOR_LABEL_MAP[customType];
+        gsap.to(text, { opacity: 1, duration: 0.2, overwrite: 'auto' });
+        return;
+      }
+
+      const isClickable = target.closest('a, button, [role="button"], input, select');
+      if (isClickable) {
         gsap.to(cursor, {
-          width: 50,
-          height: 50,
-          backgroundColor: 'transparent',
-          borderColor: 'rgba(59, 130, 246, 0.5)',
-          borderWidth: 2,
-          mixBlendMode: 'normal',
-          duration: 0.3,
-          ease: "power2.out",
-          overwrite: 'auto'
-        });
-        text.innerText = '';
-        gsap.to(text, { opacity: 0, duration: 0.2, overwrite: 'auto' });
-      } 
-      // 3. Standard Clickable - Gentle Scale
-      else if (isClickable) {
-        gsap.to(cursor, {
-          width: 40,
-          height: 40,
-          backgroundColor: 'rgba(37, 99, 235, 0.2)',
-          borderWidth: 0,
-          mixBlendMode: 'screen',
-          duration: 0.3,
-          ease: "power2.out",
-          overwrite: 'auto'
+          width: 34,
+          height: 34,
+          backgroundColor: 'rgba(37, 99, 235, 0.18)',
+          borderColor: 'rgba(37, 99, 235, 0.45)',
+          borderWidth: 1,
+          duration: 0.22,
+          ease: 'power2.out',
+          overwrite: 'auto',
         });
         text.innerText = '';
-        gsap.to(text, { opacity: 0, duration: 0.2, overwrite: 'auto' });
-      } 
-      // 4. Default State - Fast Return
-      else {
+        gsap.to(text, { opacity: 0, duration: 0.12, overwrite: 'auto' });
+      } else {
         gsap.to(cursor, {
-          width: 16,
-          height: 16,
-          backgroundColor: 'rgba(37, 99, 235, 0.3)',
+          width: 14,
+          height: 14,
+          backgroundColor: 'rgba(37, 99, 235, 0.35)',
           borderWidth: 0,
-          mixBlendMode: 'screen',
-          duration: 0.25,
-          ease: "power3.out",
-          overwrite: 'auto'
+          duration: 0.2,
+          ease: 'power3.out',
+          overwrite: 'auto',
         });
         text.innerText = '';
         gsap.to(text, { opacity: 0, duration: 0.1, overwrite: 'auto' });
       }
     };
 
-    const handleMouseDown = () => {
-      gsap.to(cursor, { scale: 0.8, duration: 0.1, overwrite: 'auto' });
-    };
-
-    const handleMouseUp = () => {
-      gsap.to(cursor, { scale: 1, duration: 0.1, overwrite: 'auto' });
-    };
+    const handleMouseDown = () => gsap.to(cursor, { scale: 0.85, duration: 0.1, overwrite: 'auto' });
+    const handleMouseUp = () => gsap.to(cursor, { scale: 1, duration: 0.1, overwrite: 'auto' });
 
     window.addEventListener('mousemove', moveCursor);
+    document.addEventListener('mouseleave', handleLeave);
     window.addEventListener('mouseover', handleInteraction);
     window.addEventListener('mousedown', handleMouseDown);
     window.addEventListener('mouseup', handleMouseUp);
 
     return () => {
       window.removeEventListener('mousemove', moveCursor);
+      document.removeEventListener('mouseleave', handleLeave);
       window.removeEventListener('mouseover', handleInteraction);
       window.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mouseup', handleMouseUp);
     };
-  }, []);
+  }, [a11y.reducedMotion, a11y.disableDecorations]);
+
+  if (a11y.reducedMotion || a11y.disableDecorations) {
+    return null;
+  }
 
   return (
     <div
       ref={cursorRef}
-      className="fixed top-0 left-0 rounded-full pointer-events-none z-[9999] flex justify-center items-center border-solid border-transparent"
+      aria-hidden="true"
+      className="fixed top-0 left-0 rounded-full pointer-events-none z-[9999] hidden md:flex justify-center items-center border-solid border-transparent shadow-lg"
       style={{ willChange: 'transform, width, height, background-color' }}
     >
-      <span 
+      <span
         ref={textRef}
-        className="text-[10px] font-black tracking-widest text-white uppercase opacity-0 select-none"
+        className="text-[9px] font-mono font-bold tracking-[0.14em] text-white uppercase opacity-0 select-none text-center px-2 leading-tight"
       />
     </div>
   );
